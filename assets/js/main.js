@@ -1,6 +1,6 @@
 /* Energy and Environmental Geomechanics Group — site script */
 
-var LAST_UPDATED = '2026-11-27'; // YYYY-MM-DD, shown in every page footer
+var LAST_UPDATED = '2026-12-23'; // YYYY-MM-DD, shown in every page footer
 
 (function () {
   'use strict';
