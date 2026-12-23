@@ -13,8 +13,14 @@ var LAST_UPDATED = '2026-12-23'; // YYYY-MM-DD, shown in every page footer
   var hasObserver = 'IntersectionObserver' in window;
 
   var TEXT = {
-    en: { updated: 'Last updated: ', locale: 'en-GB', shown: 'publications shown', top: 'Back to top' },
-    fr: { updated: 'Dernière mise à jour : ', locale: 'fr-CA', shown: 'publications affichées', top: 'Retour en haut de la page' }
+    en: {
+      updated: 'Last updated: ', locale: 'en-GB', shown: 'publications shown', top: 'Back to top',
+      exported: 'BibTeX file downloaded.', exportError: 'Some citations could not be exported.'
+    },
+    fr: {
+      updated: 'Dernière mise à jour : ', locale: 'fr-CA', shown: 'publications affichées', top: 'Retour en haut de la page',
+      exported: 'Fichier BibTeX téléchargé.', exportError: 'Certaines citations n’ont pas pu être exportées.'
+    }
   }[lang];
 
   function $(sel, ctx) { return (ctx || doc).querySelector(sel); }
@@ -153,15 +159,36 @@ var LAST_UPDATED = '2026-12-23'; // YYYY-MM-DD, shown in every page footer
     if (!input) return;
     var items = $$('.refs li');
     var groups = $$('.pub-year').map(function (g) { return { el: g, items: $$('.refs li', g) }; });
+    var yearSelect = doc.getElementById('pub-year');
+    var topicSelect = doc.getElementById('pub-topic');
+    var reset = doc.getElementById('pub-reset');
+    var download = doc.getElementById('pub-download');
     var none = doc.getElementById('pub-none');
     var count = doc.getElementById('pub-count');
+    var exportStatus = doc.getElementById('pub-export-status');
     var index = items.map(function (li) { return normalize(li.textContent); });
+    var itemYears = items.map(function (li) {
+      var group = li.closest('.pub-year');
+      return group ? group.id.slice(1) : '';
+    });
+    var topics = {
+      energy: /geothermal|geo.?energy|energy storage|thermal|heat pump|sagd|heat exchanger/,
+      frozen: /frozen|freezing|freeze|thaw|permafrost|cryosuction|ice/,
+      poromechanics: /poro|finite element|coupled|computational|homogenization|numerical model|modeling|modelling/,
+      geomechanics: /rock|soil|mudrock|shale|clay|stress|geomechanical|geotechnical/
+    };
 
     function filter() {
       var q = normalize(input.value.trim());
+      var year = yearSelect ? yearSelect.value : '';
+      var topic = topicSelect ? topicSelect.value : '';
+      var topicPattern = topics[topic];
       var shown = 0;
+      if (exportStatus) exportStatus.textContent = '';
       items.forEach(function (li, i) {
-        var match = !q || index[i].indexOf(q) !== -1;
+        var match = (!q || index[i].indexOf(q) !== -1) &&
+          (!year || itemYears[i] === year) &&
+          (!topicPattern || topicPattern.test(index[i]));
         li.hidden = !match;
         if (match) shown++;
       });
@@ -170,13 +197,93 @@ var LAST_UPDATED = '2026-12-23'; // YYYY-MM-DD, shown in every page footer
       });
       if (none) none.hidden = shown !== 0;
       if (count) {
-        count.textContent = q ? shown + ' / ' + items.length + ' ' + TEXT.shown : '';
-        count.hidden = !q;
+        var active = q || year || topic;
+        count.textContent = active ? shown + ' / ' + items.length + ' ' + TEXT.shown : '';
+        count.hidden = !active;
       }
+      if (download) download.disabled = shown === 0;
     }
+
+    function bibtexEscape(value) {
+      return value.replace(/[\\{}]/g, '\\$&').replace(/([%&#_$])/g, '\\$1');
+    }
+
+    function citationToBibTeX(li, index) {
+      var journal = $('em', li);
+      var doiLink = $('.doi[href^="https://doi.org/"]', li);
+      var beforeJournal = '';
+      Array.prototype.some.call(li.childNodes, function (node) {
+        if (node === journal) return true;
+        if (node.nodeType === 1 && node.matches('.doi')) return false;
+        beforeJournal += node.textContent;
+        return false;
+      });
+      var citation = beforeJournal.trim();
+      var match = citation.match(/^(.*?)\s+\((\d{4})\)\.\s+([\s\S]+)$/);
+      if (!match) return null;
+      var authors = match[1].replace(/,\s*et al\.?$/i, '').split(',')
+        .map(function (author) { return author.trim(); }).filter(Boolean);
+      if (/,\s*et al\.?$/i.test(match[1])) authors.push('others');
+      if (!authors.length) return null;
+      var title = match[3].trim().replace(/\.\s*$/, '');
+      var year = match[2];
+      var journalTitle = journal ? journal.textContent.trim() : '';
+      var journalType = normalize(journalTitle);
+      var type = /conference|symposium|proceedings/.test(journalType) ? 'inproceedings' :
+        /preprint|research square/.test(journalType) ? 'misc' : journal ? 'article' : 'misc';
+      var fields = [
+        '  author = {' + bibtexEscape(authors.join(' and ')) + '}',
+        '  title = {' + bibtexEscape(title) + '}',
+        '  year = {' + year + '}'
+      ];
+      if (journalTitle) {
+        var publicationField = type === 'article' ? 'journal' : type === 'inproceedings' ? 'booktitle' : 'howpublished';
+        fields.push('  ' + publicationField + ' = {' + bibtexEscape(journalTitle) + '}');
+      }
+      if (doiLink) fields.push('  doi = {' + doiLink.href.replace('https://doi.org/', '') + '}');
+      return '@' + type + '{publication' + year + (index + 1) + ',\n' + fields.join(',\n') + '\n}';
+    }
+
+    function downloadBibTeX() {
+      var selected = items.filter(function (li) { return !li.hidden; });
+      var entries = selected.map(function (li) { return citationToBibTeX(li, items.indexOf(li)); });
+      var valid = entries.filter(Boolean);
+      if (!valid.length) {
+        if (exportStatus) exportStatus.textContent = TEXT.exportError;
+        return;
+      }
+      var blob = new Blob([valid.join('\n\n') + '\n'], { type: 'application/x-bibtex;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var link = doc.createElement('a');
+      link.href = url;
+      link.download = 'geo-mechanics-publications.bib';
+      doc.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      if (exportStatus) exportStatus.textContent = valid.length === selected.length ? TEXT.exported : TEXT.exportError;
+    }
+
     input.addEventListener('input', filter);
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && input.value) { input.value = ''; filter(); }
+    });
+    if (yearSelect) yearSelect.addEventListener('change', filter);
+    if (topicSelect) topicSelect.addEventListener('change', filter);
+    if (reset) reset.addEventListener('click', function () {
+      input.value = '';
+      if (yearSelect) yearSelect.value = '';
+      if (topicSelect) topicSelect.value = '';
+      if (exportStatus) exportStatus.textContent = '';
+      filter();
+      input.focus();
+    });
+    if (download) download.addEventListener('click', downloadBibTeX);
+    $$('.chips a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (yearSelect) yearSelect.value = link.hash.slice(2);
+        filter();
+      });
     });
   }
 

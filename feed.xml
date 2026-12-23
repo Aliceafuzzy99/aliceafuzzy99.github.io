@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Energy and Environmental Geomechanics Group News</title>
+    <link>https://geo-mechanics.github.io/news.html</link>
+    <description>News and updates from the Energy and Environmental Geomechanics Group at Concordia University.</description>
+    <language>en-CA</language>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://geo-mechanics.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Concordia Civil Engineering ranked No. 41 worldwide</title>
+      <link>https://geo-mechanics.github.io/news.html</link>
+      <guid isPermaLink="false">group-news-2026-09-15</guid>
+      <pubDate>Tue, 15 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Concordia’s Civil Engineering program ranked No. 41 in the world and No. 2 in Canada in the 2026 ShanghaiRanking Global Ranking of Academic Subjects.</description>
+    </item>
+    <item>
+      <title>Dr. Li presents ARMA Future Leader webinar</title>
+      <link>https://geo-mechanics.github.io/news.html</link>
+      <guid isPermaLink="false">group-news-2024-03-09</guid>
+      <pubDate>Sat, 09 Mar 2024 00:00:00 GMT</pubDate>
+      <description>Dr. Li delivered an online lecture, “Thermo-poromechanics for geo-energy engineering”, in the American Rock Mechanics Association Future Leader webinar series.</description>
+    </item>
+    <item>
+      <title>Sohail Akhtar completes Master’s program</title>
+      <link>https://geo-mechanics.github.io/news.html</link>
+      <guid isPermaLink="false">group-news-2018-12-01</guid>
+      <pubDate>Sat, 01 Dec 2018 00:00:00 GMT</pubDate>
+      <description>Sohail Akhtar completed his Master’s program and continues as a PhD student.</description>
+    </item>
+    <item>
+      <title>Sohail Akhtar receives Port of Montreal Award</title>
+      <link>https://geo-mechanics.github.io/news.html</link>
+      <guid isPermaLink="false">group-news-2018-07-05</guid>
+      <pubDate>Thu, 05 Jul 2018 00:00:00 GMT</pubDate>
+      <description>Sohail Akhtar received the Port of Montreal Award in Transportation Studies for excellence in coursework and research.</description>
+    </item>
+    <item>
+      <title>Dr. Li receives KSRM Scholarship Award</title>
+      <link>https://geo-mechanics.github.io/news.html</link>
+      <guid isPermaLink="false">group-news-2017-05-17-award</guid>
+      <pubDate>Wed, 17 May 2017 00:00:00 GMT</pubDate>
+      <description>Dr. Li received the KSRM Scholarship Award at the 2017 YSRM Young Scholars’ Symposium on Rock Mechanics.</description>
+    </item>
+    <item>
+      <title>Dr. Li visits Nanjing University</title>
+      <link>https://geo-mechanics.github.io/news.html</link>
+      <guid isPermaLink="false">group-news-2017-05-17-visit</guid>
+      <pubDate>Wed, 17 May 2017 00:00:00 GMT</pubDate>
+      <description>Dr. Li visited Nanjing University, China.</description>
+    </item>
+  </channel>
+</rss>

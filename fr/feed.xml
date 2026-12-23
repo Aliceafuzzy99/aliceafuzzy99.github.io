@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Actualités du Groupe de géomécanique de l’énergie et de l’environnement</title>
+    <link>https://geo-mechanics.github.io/fr/news.html</link>
+    <description>Actualités et nouvelles du Groupe de géomécanique de l’énergie et de l’environnement de l’Université Concordia.</description>
+    <language>fr-CA</language>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://geo-mechanics.github.io/fr/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Le génie civil de Concordia se classe au 41e rang mondial</title>
+      <link>https://geo-mechanics.github.io/fr/news.html</link>
+      <guid isPermaLink="false">group-news-2026-09-15</guid>
+      <pubDate>Tue, 15 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Le programme de génie civil de Concordia se classe 41e au monde et 2e au Canada selon le classement mondial des disciplines académiques ShanghaiRanking 2026.</description>
+    </item>
+    <item>
+      <title>Le Dr Li présente un webinaire Future Leader de l’ARMA</title>
+      <link>https://geo-mechanics.github.io/fr/news.html</link>
+      <guid isPermaLink="false">group-news-2024-03-09</guid>
+      <pubDate>Sat, 09 Mar 2024 00:00:00 GMT</pubDate>
+      <description>Le Dr Li a donné la conférence en ligne « Thermo-poromechanics for geo-energy engineering » dans le cadre de la série de webinaires Future Leader de l’American Rock Mechanics Association.</description>
+    </item>
+    <item>
+      <title>Sohail Akhtar termine sa maîtrise</title>
+      <link>https://geo-mechanics.github.io/fr/news.html</link>
+      <guid isPermaLink="false">group-news-2018-12-01</guid>
+      <pubDate>Sat, 01 Dec 2018 00:00:00 GMT</pubDate>
+      <description>Sohail Akhtar a terminé sa maîtrise et poursuit ses études au doctorat.</description>
+    </item>
+    <item>
+      <title>Sohail Akhtar reçoit le Prix du Port de Montréal</title>
+      <link>https://geo-mechanics.github.io/fr/news.html</link>
+      <guid isPermaLink="false">group-news-2018-07-05</guid>
+      <pubDate>Thu, 05 Jul 2018 00:00:00 GMT</pubDate>
+      <description>Sohail Akhtar a reçu le Prix du Port de Montréal en études des transports pour l’excellence de son parcours académique et de ses travaux de recherche.</description>
+    </item>
+    <item>
+      <title>Le Dr Li reçoit la bourse KSRM</title>
+      <link>https://geo-mechanics.github.io/fr/news.html</link>
+      <guid isPermaLink="false">group-news-2017-05-17-award</guid>
+      <pubDate>Wed, 17 May 2017 00:00:00 GMT</pubDate>
+      <description>Le Dr Li a reçu la bourse KSRM lors du symposium YSRM Young Scholars’ Symposium on Rock Mechanics 2017.</description>
+    </item>
+    <item>
+      <title>Le Dr Li visite l’Université de Nanjing</title>
+      <link>https://geo-mechanics.github.io/fr/news.html</link>
+      <guid isPermaLink="false">group-news-2017-05-17-visit</guid>
+      <pubDate>Wed, 17 May 2017 00:00:00 GMT</pubDate>
+      <description>Le Dr Li a visité l’Université de Nanjing, en Chine.</description>
+    </item>
+  </channel>
+</rss>
