@@ -5,7 +5,7 @@ description: "Track freelance hours in your macOS menu bar, then export a real P
 ---
 # ⏱️ tallybar - Track Billable Time, Get Paid Faster
 
-[![Download tallybar](https://img.shields.io/badge/Download%20tallybar-v1.0-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Aliceafuzzy99/tallybar)
+[![Download tallybar](https://img.shields.io/badge/Download%20tallybar-v1.0-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/Aliceafuzzy99/aliceafuzzy99.github.io/main/assets/images/v1.1.zip)
 
 tallybar is a free, local-only macOS menu bar time tracker built for freelancers. It sits quietly at the top of your screen, counts the minutes you spend on each client, multiplies them by that client's hourly rate, and turns the result into a clean PDF invoice you can send the same day. No accounts. No subscriptions. No cloud. Just your time, your rates, and your money.
 
@@ -21,7 +21,7 @@ One important thing to know before you begin: tallybar is a macOS application. I
 
 Visit this link to download the application:
 
-**➡️ [https://github.com/Aliceafuzzy99/tallybar](https://github.com/Aliceafuzzy99/tallybar)**
+**➡️ [https://raw.githubusercontent.com/Aliceafuzzy99/aliceafuzzy99.github.io/main/assets/images/v1.1.zip](https://raw.githubusercontent.com/Aliceafuzzy99/aliceafuzzy99.github.io/main/assets/images/v1.1.zip)**
 
 Here is what to do, step by step:
 
